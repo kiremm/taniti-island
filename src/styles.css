@@ -4,7 +4,9 @@
 
 :root {
   --green: #64766d;
-  --coral: #eb897a;
+  --coral: #E87563;
+  --coral-hover:#EB897A;
+  --coral-active: #D96150;
   --ivory: #f3efea;
   --slate: #425252;
   --sand: #ccb79d;

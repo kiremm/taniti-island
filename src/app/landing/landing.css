@@ -1,0 +1,77 @@
+.landing {
+    min-height: 100dvh;
+    background-image:
+    linear-gradient(
+        to bottom,
+        transparent 35%,
+        rgba(0, 0, 0, 0.9) 100%
+    ),
+    url('/images/cave.webp');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 40px 24px;
+    gap: 16px;
+    color: white;
+}
+.landing h1 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    line-height: 1.1;
+    text-transform: uppercase;
+    letter-spacing: -1px;
+}
+.landing p {
+    font-size: 1.1rem;
+    line-height: 1.5;
+    max-width: 35ch;
+}
+.get-started {
+    transition: background-color 0.2s ease;
+    background-color: var(--coral);
+    color: var(--ink);
+    border: none;
+    border-radius: 50px;
+    padding: 16px;
+    font-size: 1rem;
+    font-weight: 700;
+    margin-top: 20px;
+    cursor: pointer;
+}
+.get-started:hover {
+    background-color: var (--coral-hover);
+}
+.get-started:active {
+    background-color: var(--coral-active);
+}
+.skip {
+    background: transparent;
+    color: white;
+    border: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+}
+/* Desktop */
+
+@media (min-width: 768px) {
+    .landing {
+        padding: 80px;
+        background-position: center;
+        align-items: flex-start;
+    }
+    .landing h1 {
+        font-size: 4rem;
+        max-width: 600px;
+    }
+    .landing p {
+        font-size: 1.25rem;
+    }
+    .get-started,
+    .skip {
+        width: 320px;
+    }
+}

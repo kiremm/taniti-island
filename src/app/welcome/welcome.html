@@ -1,0 +1,21 @@
+<main class="welcome">
+  <section class="scene" aria-label="Island photographs">
+    <img [src]="places[current()].photo" [alt]="places[current()].alt">
+    <div class="brand"><i class="bi bi-water"></i> Taniti</div>
+    <div class="caption d-flex align-items-center gap-3">
+      <span aria-live="polite"><i class="bi bi-geo-alt"></i> {{ places[current()].name }}</span>
+      <button aria-label="Next photograph" (click)="next()"><i class="bi bi-arrow-right"></i></button>
+    </div>
+  </section>
+  <section class="intro">
+    <div class="dots d-flex" aria-label="Choose a photograph">
+      @for (place of places; track place.name; let i = $index) {
+        <button [attr.aria-label]="place.name" [attr.aria-pressed]="current() === i"
+                (click)="current.set(i)"></button>
+      }
+    </div>
+    <h1>Explore<br>Taniti Island</h1>
+    <p>Discover hidden caves, vibrant culture, and unforgettable island adventures.</p>
+    <a class="action" routerLink="/discover">Get Started <i class="bi bi-arrow-right"></i></a>
+  </section>
+</main>

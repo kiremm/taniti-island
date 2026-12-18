@@ -1,0 +1,33 @@
+<main>
+  <a routerLink="/" class="back"><i class="bi bi-arrow-left"></i> Welcome</a>
+  <h1>Discover Taniti</h1>
+  <label class="search d-flex gap-3 align-items-center">
+    <i class="bi bi-search"></i>
+    <input type="search" placeholder="Search places" aria-label="Search places"
+           #field [value]="query()" (input)="query.set(field.value)">
+  </label>
+  <div class="filters d-flex gap-2 flex-wrap">
+    @for (item of categories; track item) {
+      <button [attr.aria-pressed]="category() === item" (click)="category.set(item)">{{ item }}</button>
+    }
+  </div>
+  <h2 aria-live="polite">{{ query() || category() !== 'All' ? 'Results' : 'Popular places' }} ({{ results().length }})</h2>
+  <section class="cards">
+    @for (place of results(); track place.name) {
+      <button class="place" (click)="selected = place; preview.showModal()">
+        <img [src]="place.photo" [alt]="place.alt">
+        <span><i class="bi bi-geo-alt-fill"></i> {{ place.name }} <i class="bi bi-arrow-up-right ms-auto"></i></span>
+      </button>
+    } @empty {
+      <p>No places match your search. <button class="reset" (click)="query.set(''); category.set('All')">Show all places</button></p>
+    }
+  </section>
+</main>
+<dialog #preview aria-labelledby="place-title">
+  <img [src]="selected.photo" [alt]="selected.alt">
+  <div class="p-4">
+    <h2 id="place-title">{{ selected.name }}</h2>
+    <p>{{ selected.description }}</p>
+    <button class="action w-100" (click)="preview.close()">Back to places</button>
+  </div>
+</dialog>

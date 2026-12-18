@@ -1,0 +1,42 @@
+.welcome { min-height: 100dvh; display: grid; grid-template-columns: 55% 45%; }
+.scene { position: relative; color: white; background: var(--ink); }
+.scene img, .scene::after { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.scene::after { content: ''; background: linear-gradient(#091e2180, transparent 28%, transparent 70%, #061814ce); }
+.brand, .caption { position: absolute; z-index: 1; left: 7%; }
+.brand { top: 5%; font-size: 26px; font-weight: 800; letter-spacing: -.05em; }
+.brand i { margin-right: 6px; }
+.caption { bottom: 5%; right: 7%; justify-content: space-between; font-weight: 600; }
+.caption button { width: 48px; height: 48px; border: 1px solid #fffa; border-radius: 50%; background: #102b2699; font-size: 21px; }
+.intro { align-self: center; padding: 60px 12%; }
+.dots button { width: 44px; height: 44px; display: grid; place-items: center; }
+.dots button::before { content: ''; width: 34px; height: 5px; border-radius: 6px; background: var(--sand); }
+.dots button[aria-pressed=true]::before { background: var(--ink); height: 8px; }
+h1 { font-size: clamp(42px, 5.4vw, 96px); margin: 16px 0 22px; }
+p { font-size: clamp(17px, 1.4vw, 23px); max-width: 34ch; color: var(--slate); }
+.action { margin-top: 38px; max-width: 420px; }
+@media (max-width: 760px) {
+  .welcome { grid-template-columns: 1fr; background: #061814; color: white; }
+  .scene, .intro { grid-area: 1/1; }
+  .scene::after { background: linear-gradient(#03141188, transparent 25%, #03141114 43%, #031411ec 72%, #031411 100%); }
+  .caption { top: 4%; bottom: auto; left: auto; }
+  .caption span { display: none; }
+  .intro { align-self: end; z-index: 1; padding: 36vh 7% 6vh; }
+  h1 { font-size: clamp(40px, 11vw, 60px); margin: 6px 0 12px; }
+  p { color: white; font-size: 17px; }
+  .action { margin-top: 25px; max-width: none; }
+  .dots button::before { background: #ffffff80; }
+  .dots button[aria-pressed=true]::before { background: var(--coral); }
+}
+@media (max-width: 760px) {
+  .caption { z-index: 2; }
+  .scene { background: #061814; }
+  .scene img { height: 74%; object-position: center 80%; }
+  .scene::after { background: linear-gradient(#031411a8, transparent 24%, transparent 51%, #061814 74%); }
+  .intro { padding-top: 0; }
+  h1, p { text-shadow: 0 1px 8px #061814; }
+}
+@media (max-width: 760px) and (max-height: 690px) {
+  .scene img { height: 60%; }
+  .scene::after { background: linear-gradient(#031411aa, transparent 22%, transparent 39%, #061814 60%); }
+  .intro { padding-top: 170px; }
+}

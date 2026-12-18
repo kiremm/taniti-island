@@ -1,0 +1,22 @@
+@import 'bootstrap/dist/css/bootstrap-utilities.min.css';
+@import 'bootstrap-icons/font/bootstrap-icons.css';
+@import '@fontsource-variable/dm-sans/index.css';
+
+:root {
+  --green: #64766d;
+  --coral: #eb897a;
+  --ivory: #f3efea;
+  --slate: #425252;
+  --sand: #ccb79d;
+  --ink: #182d29;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--ivory); color: var(--ink); font: 16px/1.5 'DM Sans Variable', sans-serif; }
+button, input { color: inherit; font: inherit; }
+button { cursor: pointer; padding: 0; background: none; border: none; }
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+h1, h2, p { margin: 0; }
+h1, h2 { letter-spacing: -.055em; line-height: 1.05; }
+.action { display: flex; align-items: center; justify-content: center; gap: 14px; border-radius: 50px; min-height: 56px; background: var(--green); color: white; font-weight: 700; }
+.action:hover { background: var(--ink); }

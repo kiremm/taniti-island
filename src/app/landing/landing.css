@@ -6,7 +6,7 @@
         transparent 35%,
         rgba(0, 0, 0, 0.9) 100%
     ),
-    url('/images/cave.webp');
+    url('/images/cave-mobile.webp');
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -16,6 +16,21 @@
     padding: 40px 24px;
     gap: 16px;
     color: white;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+}
+.landing::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to bottom,
+        transparent 35%,
+        rgba(5, 40, 42, 0.9) 100%
+    );
+    z-index: -1;
+    pointer-events: none;
 }
 .landing h1 {
     font-size: 2.5rem;
@@ -42,7 +57,7 @@
     cursor: pointer;
 }
 .get-started:hover {
-    background-color: var (--coral-hover);
+    background-color: var(--coral-hover);
 }
 .get-started:active {
     background-color: var(--coral-active);
@@ -55,6 +70,16 @@
     font-weight: 500;
     cursor: pointer;
 }
+.background-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    z-index: -2;
+    pointer-events: none;
+}
 /* Desktop */
 
 @media (min-width: 768px) {
@@ -62,6 +87,13 @@
         padding: 80px;
         background-position: center;
         align-items: flex-start;
+        background-image:
+        linear-gradient(
+        to bottom,
+        transparent 35%,
+        rgba(0, 0, 0, 0.9) 100%
+    ),
+    url('/images/cave-desktop.webp');
     }
     .landing h1 {
         font-size: 4rem;

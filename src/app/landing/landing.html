@@ -1,17 +1,32 @@
 <main class="landing">
-    <video class="background-video"
-    autoplay
-    [muted]="true"
-    loop
-    playsinline
-    aria-hidden="true">
-    <source src="/video/Blue-cave.mp4"
-    type="video/mp4">
-    </video>
-    <h1>Explore Taniti Island</h1>
+        <div class="landing-hero">
+            <video
+                class="background-video"
+                autoplay
+                [muted]="true"
+                loop
+                playsinline
+                aria-hidden="true">
+                <source src="/video/Blue-cave.mp4" type="video/mp4">
+            </video> 
+        <section class="landing-content">
+    <h1>Explore<br><em>Taniti Island</em></h1>
     <p>Discover hidden caves, vibrant culture,
         and unforgettable island adventures.
     </p>
     <button class="get-started">Get Started</button>
     <button class="skip">Skip</button>
+    </section>
+    </div>
+    <section class="landing-map">
+        <h2>Plan your adventure</h2>
+        <p>
+            Explore the island, discover nearby
+            attractions and plan your
+            perfect day.
+        </p>
+        <button class="explore-map">
+            Explore Map
+        </button>
+    </section>
 </main>

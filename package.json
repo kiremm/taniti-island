@@ -19,6 +19,7 @@
     "@fontsource-variable/dm-sans": "^5.3.1",
     "bootstrap": "^5.3.9",
     "bootstrap-icons": "^1.13.2",
+    "maplibre-gl": "^6.23.0",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0"
   },
@@ -28,5 +29,8 @@
     "@angular/compiler-cli": "^22.3.0",
     "prettier": "^3.8.1",
     "typescript": "~6.0.2"
+  },
+  "allowScripts": {
+    "maplibre-gl@6.23.0": true
   }
 }
